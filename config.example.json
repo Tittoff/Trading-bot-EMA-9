@@ -20,6 +20,7 @@
   "bot": {
     "poll_interval_sec": 5,
     "dry_run": true,
-    "max_candles": 100
+    "max_candles": 100,
+    "order_timeout_sec": 15
   }
 }
