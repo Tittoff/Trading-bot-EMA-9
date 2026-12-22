@@ -106,6 +106,8 @@ python -m trading_bot_ema9.backtest --config config.json --input candles.json --
 
 `--fee-rate` représente des frais taker hypothétiques par ordre. Sans option, les frais sont nuls.
 
+Les graphiques de valeur des portefeuilles et de drawdowns EMA 50/EMA 100 sont disponibles dans [docs/backtests](docs/backtests/README.md).
+
 ## Tests
 
 ```bash
