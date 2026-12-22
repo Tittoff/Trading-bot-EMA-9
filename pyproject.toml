@@ -13,6 +13,7 @@ dependencies = [
 
 [project.scripts]
 trading-bot-ema9 = "trading_bot_ema9.__main__:main"
+trading-bot-ema9-backtest = "trading_bot_ema9.backtest:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

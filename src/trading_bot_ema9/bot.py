@@ -13,7 +13,10 @@ class TradingBot:
     def __init__(self, config: AppConfig, exchange: OkxDemoExchange | None = None) -> None:
         self.config = config
         self.exchange = exchange or OkxDemoExchange(config)
-        self.strategy = Ema9Strategy(config.strategy.ema_period)
+        self.strategy = Ema9Strategy(
+            config.strategy.ema_period,
+            config.strategy.trend_ema_period,
+        )
         self.position = PositionState()
         self._primed = False
         self._configured = False
@@ -75,9 +78,15 @@ class TradingBot:
             logger.info("Position %s déjà ouverte, aucun ordre", signal.side)
             return
         if self.position.side is not None:
-            logger.info("Inversion de %s vers %s", self.position.side, signal.side)
+            logger.info(
+                "Signal %s opposé à la position %s : fermeture sans inversion",
+                signal.side,
+                self.position.side,
+            )
             self.exchange.close_position(self.position)
             self._wait_for_flat()
+            logger.info("Position fermée, le bot reste flat")
+            return
         equity = self.exchange.fetch_equity()
         price = self.exchange.fetch_price()
         quantity = self.exchange.calculate_quantity(equity, price)

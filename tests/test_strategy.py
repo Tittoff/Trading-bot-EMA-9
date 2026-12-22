@@ -34,6 +34,38 @@ class EmaStrategyTest(unittest.TestCase):
         for index in range(9):
             self.assertIsNone(strategy.update(candle(index * 60000, 10)))
 
+    def test_trend_filter_rejects_counter_trend_cross(self) -> None:
+        closes = [100, 101.3056, 103.5282, 101.4866]
+        unfiltered = Ema9Strategy(period=3)
+        filtered = Ema9Strategy(period=3, trend_ema_period=5)
+        unfiltered.prime([candle(0, closes[0])])
+        filtered.prime([candle(0, closes[0])])
+        unfiltered_signal = None
+        filtered_signal = None
+        for index in range(1, len(closes)):
+            unfiltered_signal = unfiltered.update(candle(index * 60000, closes[index]))
+            filtered_signal = filtered.update(candle(index * 60000, closes[index]))
+        self.assertIsNotNone(unfiltered_signal)
+        self.assertEqual(unfiltered_signal.side, "short")
+        self.assertIsNone(filtered_signal)
+
+    def test_trend_filter_aligns_signals_with_trend(self) -> None:
+        closes = [10, 11, 9, 12, 8, 13, 7, 14, 6, 15, 5, 16]
+        strategy = Ema9Strategy(period=2, trend_ema_period=3)
+        strategy.prime([candle(0, closes[0])])
+        signals = []
+        for index in range(1, len(closes)):
+            signal = strategy.update(candle(index * 60000, closes[index]))
+            if signal is not None:
+                signals.append(signal)
+        self.assertTrue(signals)
+        for signal in signals:
+            self.assertIsNotNone(signal.trend_ema)
+            if signal.side == "long":
+                self.assertGreater(signal.close, signal.trend_ema)
+            else:
+                self.assertLess(signal.close, signal.trend_ema)
+
 
 if __name__ == "__main__":
     unittest.main()

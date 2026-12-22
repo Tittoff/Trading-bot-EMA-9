@@ -60,16 +60,13 @@ class StuckCloseExchange(FakeExchange):
 
 
 class TradingBotTest(unittest.TestCase):
-    def test_opposite_signal_closes_then_opens(self) -> None:
+    def test_opposite_signal_closes_without_reopening(self) -> None:
         exchange = FakeExchange()
         bot = TradingBot(make_config(), exchange=exchange)
         bot.position = PositionState("long", 5)
         bot.handle_signal(Signal("short", 600000, 9, 9.5))
-        self.assertEqual(
-            exchange.orders,
-            [("close", "long", 5), ("open", "short", 20)],
-        )
-        self.assertEqual(bot.position, PositionState("short", 20))
+        self.assertEqual(exchange.orders, [("close", "long", 5)])
+        self.assertEqual(bot.position, PositionState())
 
     def test_same_direction_does_not_reorder(self) -> None:
         exchange = FakeExchange()
@@ -84,7 +81,7 @@ class TradingBotTest(unittest.TestCase):
         bot.handle_signal(Signal("long", 600000, 11, 10))
         self.assertEqual(exchange.orders, [])
 
-    def test_inversion_waits_for_flat_before_opening(self) -> None:
+    def test_opposite_signal_waits_for_flat_before_staying_flat(self) -> None:
         exchange = StuckCloseExchange()
         exchange.position = PositionState("long", 5)
         config = make_config()

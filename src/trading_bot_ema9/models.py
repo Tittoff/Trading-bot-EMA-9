@@ -13,3 +13,4 @@ class Signal:
     candle_timestamp: int
     close: float
     ema: float
+    trend_ema: float | None = None

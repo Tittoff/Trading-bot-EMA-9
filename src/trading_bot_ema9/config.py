@@ -25,6 +25,7 @@ class StrategyConfig:
     ema_period: int = 9
     leverage: float = 2
     position_pct: float = 100
+    trend_ema_period: int | None = None
 
 
 @dataclass(frozen=True)
@@ -51,8 +52,12 @@ class AppConfig:
             raise ValueError("Le mode position doit être one_way")
         if self.market.margin_mode != "cross":
             raise ValueError("Le dimensionnement du portefeuille requiert margin_mode cross")
-        if self.strategy.ema_period < 2:
-            raise ValueError("ema_period doit être supérieur ou égal à 2")
+        if not isinstance(self.strategy.ema_period, int) or self.strategy.ema_period < 2:
+            raise ValueError("ema_period doit être un entier supérieur ou égal à 2")
+        if self.strategy.trend_ema_period is not None and (
+            not isinstance(self.strategy.trend_ema_period, int) or self.strategy.trend_ema_period < 2
+        ):
+            raise ValueError("trend_ema_period doit être null ou un entier supérieur ou égal à 2")
         if self.strategy.leverage <= 0:
             raise ValueError("leverage doit être positif")
         if not 0 < self.strategy.position_pct <= 100:
@@ -61,8 +66,12 @@ class AppConfig:
             raise ValueError("poll_interval_sec doit être positif")
         if self.bot.order_timeout_sec <= 0:
             raise ValueError("order_timeout_sec doit être positif")
-        if self.bot.max_candles < self.strategy.ema_period + 2:
-            raise ValueError("max_candles est insuffisant pour l'EMA")
+        required_candles = max(
+            self.strategy.ema_period,
+            self.strategy.trend_ema_period or 0,
+        ) + 2
+        if self.bot.max_candles < required_candles:
+            raise ValueError("max_candles est insuffisant pour les EMA configurées")
         if not isinstance(self.bot.dry_run, bool):
             raise ValueError("dry_run doit être un booléen")
 

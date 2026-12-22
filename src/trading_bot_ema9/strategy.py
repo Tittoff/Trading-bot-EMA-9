@@ -14,10 +14,13 @@ def exponential_moving_average(values: list[float], period: int) -> float:
 
 
 class Ema9Strategy:
-    def __init__(self, period: int = 9) -> None:
+    def __init__(self, period: int = 9, trend_ema_period: int | None = None) -> None:
         if period < 2:
             raise ValueError("La période doit être supérieure ou égale à 2")
+        if trend_ema_period is not None and trend_ema_period < 2:
+            raise ValueError("La période de tendance doit être supérieure ou égale à 2")
         self.period = period
+        self.trend_ema_period = trend_ema_period
         self._closes: list[float] = []
         self._last_timestamp: int | None = None
 
@@ -44,8 +47,17 @@ class Ema9Strategy:
         if previous_close is None or previous_ema is None or len(self._closes) < self.period + 1:
             return None
         current_ema = exponential_moving_average(self._closes, self.period)
+        current_trend_ema = None
+        if self.trend_ema_period is not None:
+            if len(self._closes) < self.trend_ema_period:
+                return None
+            current_trend_ema = exponential_moving_average(self._closes, self.trend_ema_period)
         if previous_close <= previous_ema and close > current_ema:
-            return Signal("long", timestamp, close, current_ema)
+            if current_trend_ema is not None and close <= current_trend_ema:
+                return None
+            return Signal("long", timestamp, close, current_ema, current_trend_ema)
         if previous_close >= previous_ema and close < current_ema:
-            return Signal("short", timestamp, close, current_ema)
+            if current_trend_ema is not None and close >= current_trend_ema:
+                return None
+            return Signal("short", timestamp, close, current_ema, current_trend_ema)
         return None
