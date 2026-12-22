@@ -1,6 +1,6 @@
 # Graphiques des backtests BTC daily
 
-Période analysée : **31/03/2013 au 21/12/2026**, 5 014 candles daily clôturées. Source Bitfinex, avec 7 jours d'août 2016 complétés par Bitstamp.
+Période analysée : **01/01/2021 au 21/12/2026**, **2 181 candles daily clôturées**. Source Bitfinex BTC/USD via CCXT.
 
 Les graphiques du haut affichent la valeur du portefeuille en **échelle logarithmique**. Les graphiques du bas affichent le drawdown :
 
@@ -12,24 +12,40 @@ Hypothèses : capital initial de 10 000 $, levier 2, signal à la clôture exéc
 
 ## EMA 50
 
-![Valeur du portefeuille EMA 50 et drawdown](ema50_portfolio_drawdown.png)
+![Valeur du portefeuille EMA 50 et drawdown depuis 2021](ema50_portfolio_drawdown.png)
 
-- Capital final : **290 679 $**
-- Rendement total : **+2 806,8 %**
-- CAGR : **27,8 %**
-- Drawdown maximal : **99,2 %**
+- Capital final : **3 759 $**
+- Rendement total : **−62,4 %**
+- CAGR : **−15,1 %**
+- Drawdown maximal : **93,9 %**
+- Entrées / sorties : **34 / 33**
 
 ## EMA 100
 
-![Valeur du portefeuille EMA 100 et drawdown](ema100_portfolio_drawdown.png)
+![Valeur du portefeuille EMA 100 et drawdown depuis 2021](ema100_portfolio_drawdown.png)
 
-- Capital final : **40 877 $**
-- Rendement total : **+308,8 %**
-- CAGR : **10,8 %**
-- Drawdown maximal : **98,6 %**
+- Capital final : **647 $**
+- Rendement total : **−93,5 %**
+- CAGR : **−36,8 %**
+- Drawdown maximal : **95,4 %**
+- Entrées / sorties : **21 / 20**
+
+## Sans filtre de tendance
+
+- Capital final : **753 $**
+- Rendement total : **−92,5 %**
+- CAGR : **−35,1 %**
+- Drawdown maximal : **96,6 %**
+- Entrées / sorties : **207 / 207**
 
 ## Comparaison EMA 50 / EMA 100
 
-![Comparaison des valeurs des portefeuilles et des drawdowns](ema50_ema100_comparison.png)
+![Comparaison des valeurs des portefeuilles et des drawdowns depuis 2021](ema50_ema100_comparison.png)
 
-Avec 0,10 % de frais taker par ordre, les capitales finales deviennent **219 190 $** pour EMA 50 et **34 757 $** pour EMA 100.
+Avec 0,10 % de frais taker par ordre :
+
+- EMA 50 : **3 288 $**, soit **−67,1 %**
+- EMA 100 : **596 $**, soit **−94,0 %**
+- Sans filtre : **329 $**, soit **−96,7 %**
+
+Le buy & hold BTC sur la même période termine à **15 570 $**, soit **+55,7 %**, avec un drawdown maximal de **76,7 %**.
