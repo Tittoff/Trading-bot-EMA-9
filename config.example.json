@@ -1,0 +1,25 @@
+{
+  "exchange": {
+    "id": "okx",
+    "demo_trading": true,
+    "api_key_env": "OKX_API_KEY",
+    "secret_env": "OKX_SECRET",
+    "passphrase_env": "OKX_PASSPHRASE"
+  },
+  "market": {
+    "symbol": "BTC/USDT:USDT",
+    "timeframe": "1m",
+    "margin_mode": "cross",
+    "position_mode": "one_way"
+  },
+  "strategy": {
+    "ema_period": 9,
+    "leverage": 2,
+    "position_pct": 100
+  },
+  "bot": {
+    "poll_interval_sec": 5,
+    "dry_run": true,
+    "max_candles": 100
+  }
+}
